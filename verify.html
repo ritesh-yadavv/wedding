@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wedding Invitation</title>
+<style>
+    body {
+        background: #fff8f0;
+        font-family: 'Georgia', serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .invite-card {
+        background: white;
+        border: 4px solid gold;
+        padding: 30px;
+        max-width: 500px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: center;
+        background-image: url('https://i.imgur.com/9Q9ZQZp.png');
+        background-size: cover;
+        background-position: center;
+    }
+    h1 { font-size: 28px; color: #b33c86; margin-bottom: 10px; }
+    p { font-size: 16px; color: #555; margin: 5px 0; }
+    .date-time { font-weight: bold; font-size: 18px; color: #8b5e3c; }
+    .venue { font-style: italic; margin-top: 10px; color: #666; }
+    .footer { margin-top: 15px; font-size: 14px; color: #777; }
+    .expired { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="invite-card" id="status">
+    <p>Loading invitation...</p>
+</div>
+<script>
+function getParams() {
+    const params = {};
+    window.location.search.substring(1).split("&").forEach(pair => {
+        const [key, value] = pair.split("=");
+        params[decodeURIComponent(key)] = decodeURIComponent(value || "");
+    });
+    return params;
+}
+const params = getParams();
+const expiry = parseInt(params.exp);
+if (Date.now() <= expiry) {
+    document.getElementById("status").innerHTML = `
+        <h1>💍 ${params.name} 💍</h1>
+        <p class="date-time">📅 Date: ${params.date}</p>
+        <p class="date-time">⏰ Time: ${params.time}</p>
+        <p class="venue">📍 Venue: ${params.venue}</p>
+        <div class="footer">📞 RSVP: ${params.rsvp}</div>
+    `;
+} else {
+    document.getElementById("status").innerHTML = `
+        <p class="expired">❌ This invitation has expired.</p>
+    `;
+}
+</script>
+</body>
+</html>
